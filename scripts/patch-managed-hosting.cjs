@@ -25,7 +25,7 @@ const patches = targets.map(([relative, expectedHash, expectedCount]) => {
 const serverFile = "/app/server/server.js";
 const serverSource = fs.readFileSync(serverFile, "utf8");
 assert.equal(createHash("sha256").update(serverSource).digest("hex"),
-    "2122c0a3220132385c2aa72ecf496b68ce022a5ce65bca40e2a110159612b08c",
+    "bb674e6530d4b55acf2c49e19a70267ed55225a8d4c8ea846ec71775225534fe",
     "server/server.js changed upstream; review the health route insertion");
 const marker = "    // Robots.txt\n";
 assert.equal(serverSource.split(marker).length - 1, 1, "Unexpected health route insertion point");
